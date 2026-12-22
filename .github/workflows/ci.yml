@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -e . --no-deps
+
+      - name: Lint and format check
+        run: |
+          ruff check src tests run_analysis.py
+          ruff format --check src tests run_analysis.py
+
+      - name: Run test suite
+        run: pytest -v
+
+      - name: Smoke-run CLI (both payment policies)
+        run: |
+          python run_analysis.py --include-pending-payment true --output-dir /tmp/sla_primary
+          python run_analysis.py --include-pending-payment false --skip-charts --output-dir /tmp/sla_paid
