@@ -105,4 +105,12 @@ ruff format --check src tests run_analysis.py
 pytest -v
 ```
 
+## Docs
+
+- [docs/architecture.md](docs/architecture.md): package layout, module roles, and scaling path
+- [docs/data-flow.md](docs/data-flow.md): step-by-step row flow, dedup order, and gates
+- [docs/data-dictionary.md](docs/data-dictionary.md): input/output schemas, dispositions, and flags
+- [docs/assumptions-and-validation.md](docs/assumptions-and-validation.md): judgment calls, sensitivity table, and test coverage
+- [docs/walkthrough.md](docs/walkthrough.md): 2-minute run guide and Q&A notes
+
 Verified on Python 3.14.2 with `pandas==3.1.2`, `numpy==2.5.5`, `matplotlib==3.11.2`, `pytest==9.2.0`, and `ruff==0.17.8`.
