@@ -1,8 +1,34 @@
+<div align="center">
+
 # Marketplace Delivery SLA Analysis (May 2026)
 
-Python analysis for Task 1:
+**Python Analytics Pipeline · Data Quality Quarantine · Wilson 95% CIs · Sensitivity Analysis**
 
-> *For orders delivered in **May 2026**, what is the **on-time delivery rate by courier**?*
+_For orders delivered in May 2026, what is the on-time delivery rate by courier?_
+
+<p>
+  <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11+" />
+  <img src="https://img.shields.io/badge/pandas-3.1.2-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="pandas 3.1.2" />
+  <img src="https://img.shields.io/badge/NumPy-2.5.5-013243?style=for-the-badge&logo=numpy&logoColor=white" alt="NumPy 2.5.5" />
+  <img src="https://img.shields.io/badge/Matplotlib-3.11.2-11557C?style=for-the-badge" alt="Matplotlib 3.11.2" />
+  <img src="https://img.shields.io/badge/pytest-18_Passed-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" alt="pytest 18 passed" />
+  <img src="https://img.shields.io/badge/Ruff-Clean-D7FF64?style=for-the-badge&logo=ruff&logoColor=0D0D0D" alt="Ruff clean" />
+  <img src="https://img.shields.io/badge/GitHub_Actions-CI_Ready-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions CI" />
+</p>
+
+<p>
+  <a href="#answer">Answer</a> &nbsp;|&nbsp;
+  <a href="#charts">Charts</a> &nbsp;|&nbsp;
+  <a href="#what-got-dropped">Data Cleanup</a> &nbsp;|&nbsp;
+  <a href="#key-decisions-and-sensitivity">Decisions &amp; Sensitivity</a> &nbsp;|&nbsp;
+  <a href="#what-i-would-fix-upstream">Upstream Fixes</a> &nbsp;|&nbsp;
+  <a href="#how-to-run">How to Run</a> &nbsp;|&nbsp;
+  <a href="#documentation-index">Docs</a>
+</p>
+
+</div>
+
+---
 
 ## Answer
 
@@ -16,13 +42,15 @@ From `outputs/courier_summary.csv` (keeping delivered orders where payment is st
 
 **Sample-size warning:** Out of 10 raw rows, 6 were dropped during cleanup, leaving only 4 valid May deliveries (1 to 2 per courier). Wilson 95% intervals are `[9.5%, 90.6%]` for ShipQuick and `[20.7%, 100.0%]` for Blue Dart and FastBee, so I would not rank couriers or apply SLA penalties until there are at least 30 eligible orders per courier.
 
-### Extra metrics (`outputs/courier_summary_enriched.csv`)
+### Extra Metrics (`outputs/courier_summary_enriched.csv`)
 
 | courier | eligible | on_time | late | rate | avg_transit (d) | median (d) | avg_margin (d) | Wilson 95% CI |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
 | ShipQuick | 2 | 1 | 1 | 0.50 | 3.0 | 3.0 | -0.5 | [0.0945, 0.9055] |
 | Blue Dart | 1 | 1 | 0 | 1.00 | 3.0 | 3.0 | 0.0 | [0.2065, 1.0000] |
 | FastBee | 1 | 1 | 0 | 1.00 | 1.0 | 1.0 | +1.0 | [0.2065, 1.0000] |
+
+---
 
 ## Charts
 
@@ -34,9 +62,11 @@ From `outputs/courier_summary.csv` (keeping delivered orders where payment is st
 
 ![Data issues found in the raw CSV](outputs/charts/04_data_quality_issues.png)
 
-## What Got Dropped (`outputs/reconciliation.csv` and `audit_log.csv`)
+---
 
-Every raw row is tracked (`10 raw = 4 eligible + 6 removed`), and `audit_log.csv` also records `actual_transit_days` and `delivery_status` (`On Time` or `Late`) for eligible orders.
+## What Got Dropped
+
+Every raw row is tracked (`10 raw = 4 eligible + 6 removed`) across `outputs/reconciliation.csv` and `outputs/audit_log.csv`. The audit log also records `actual_transit_days` and `delivery_status` (`On Time` or `Late`) for eligible orders.
 
 | Step | Stage | Change | Left | Order(s) |
 |---:|---|---:|---:|---|
@@ -54,6 +84,8 @@ Every raw row is tracked (`10 raw = 4 eligible + 6 removed`), and `audit_log.csv
 - **`O1008` (FastBee, `order_value = 500`):** Has `promised_days = -2`. Without validation, `2 <= -2` evaluates to `False` and unfairly counts FastBee as late.
 
 **Undocumented columns:** The CSV has 13 columns, while the prompt documents 11. `customer_id` and `order_value` are extra columns, kept safely for alert context. Input SHA-256 is logged in `outputs/run_metadata.json`.
+
+---
 
 ## Key Decisions and Sensitivity
 
@@ -74,6 +106,8 @@ Every raw row is tracked (`10 raw = 4 eligible + 6 removed`), and `audit_log.csv
 | Paid orders only | 1/2 (0.50) | 1/1 (1.00) | 0/0 (`NaN`) |
 | Reference only: if `-2` were flipped via `abs()` | 1/2 (0.50) | 1/1 (1.00) | 2/2 (1.00) |
 
+---
+
 ## What I Would Fix Upstream
 
 1. Add DB constraints: `CHECK (promised_days > 0)` and `order_date <= shipped_at <= delivered_at`.
@@ -83,10 +117,12 @@ Every raw row is tracked (`10 raw = 4 eligible + 6 removed`), and `audit_log.csv
 
 **Why no ML here:** With 4 eligible orders, training a model would just fit noise. Deterministic rules and Wilson intervals are the right call at this size. Once volume reaches 10k+ deliveries a month, anomaly detection (to catch stuck parcels like `O1004`), late-delivery risk modeling (logistic baseline then LightGBM with a time split), and Beta-Binomial shrinkage for courier rankings would actually pay off.
 
+---
+
 ## How to Run
 
 ```powershell
-# Setup
+# Setup (PowerShell; in cmd.exe use .venv\Scripts\activate.bat)
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
@@ -105,12 +141,16 @@ ruff format --check src tests run_analysis.py
 pytest -v
 ```
 
-## Docs
+*Verified on Python 3.14.2 with `pandas==3.1.2`, `numpy==2.5.5`, `matplotlib==3.11.2`, `pytest==9.2.0`, and `ruff==0.17.8`.*
 
-- [docs/architecture.md](docs/architecture.md): package layout, module roles, and scaling path
-- [docs/data-flow.md](docs/data-flow.md): step-by-step row flow, dedup order, and gates
-- [docs/data-dictionary.md](docs/data-dictionary.md): input/output schemas, dispositions, and flags
-- [docs/assumptions-and-validation.md](docs/assumptions-and-validation.md): judgment calls, sensitivity table, and test coverage
-- [docs/walkthrough.md](docs/walkthrough.md): 2-minute run guide and Q&A notes
+---
 
-Verified on Python 3.14.2 with `pandas==3.1.2`, `numpy==2.5.5`, `matplotlib==3.11.2`, `pytest==9.2.0`, and `ruff==0.17.8`.
+## Documentation Index
+
+| Document | Contents |
+|---|---|
+| [docs/architecture.md](docs/architecture.md) | Package layout, module roles, what was skipped, and scaling path |
+| [docs/data-flow.md](docs/data-flow.md) | Step-by-step row flow, dedup order, gates, and conservation checks |
+| [docs/data-dictionary.md](docs/data-dictionary.md) | Raw input schema, output file columns, `disposition` and `dq_flags` values |
+| [docs/assumptions-and-validation.md](docs/assumptions-and-validation.md) | Judgment calls, sensitivity results, 18 pytest checks, and limitations |
+| [docs/walkthrough.md](docs/walkthrough.md) | 2-minute reviewer run guide and likely follow-up Q&A |
