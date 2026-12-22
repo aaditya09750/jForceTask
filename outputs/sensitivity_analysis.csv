@@ -1,0 +1,10 @@
+scenario_id,role,description,courier,eligible_orders,on_time_orders,on_time_rate
+include_pending,primary_default,Include Pending-payment Delivered orders (courier speed view),ShipQuick,2,1,0.5
+include_pending,primary_default,Include Pending-payment Delivered orders (courier speed view),Blue Dart,1,1,1.0
+include_pending,primary_default,Include Pending-payment Delivered orders (courier speed view),FastBee,1,1,1.0
+paid_only,sensitivity,Exclude non-Paid Delivered orders (Paid-only view),ShipQuick,2,1,0.5
+paid_only,sensitivity,Exclude non-Paid Delivered orders (Paid-only view),Blue Dart,1,1,1.0
+paid_only,sensitivity,Exclude non-Paid Delivered orders (Paid-only view),FastBee,0,0,NaN
+abs_negative_sla_ref,reference_only,Reference only: if negative promised_days were flipped via abs(),FastBee,2,2,1.0
+abs_negative_sla_ref,reference_only,Reference only: if negative promised_days were flipped via abs(),ShipQuick,2,1,0.5
+abs_negative_sla_ref,reference_only,Reference only: if negative promised_days were flipped via abs(),Blue Dart,1,1,1.0

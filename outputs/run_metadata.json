@@ -1,0 +1,39 @@
+{
+  "generated_at_utc": "2026-12-22T06:10:32+00:00",
+  "input_sha256": "685e26900afb2b2362b485c6bc7bb595402c06b2aee1700c6fd8f927c1965c96",
+  "config": {
+    "target_month": "2026-05",
+    "include_pending_payment": true,
+    "date_format": "%d-%m-%y",
+    "low_sample_threshold": 30
+  },
+  "row_counts": {
+    "raw_rows": 10,
+    "eligible_rows": 4,
+    "removed_rows": 6,
+    "operational_alerts": 2
+  },
+  "schema_report": {
+    "raw_columns": [
+      "order_id",
+      "customer_id",
+      "order_date",
+      "shipped_at",
+      "delivered_at",
+      "updated_at",
+      "city",
+      "courier",
+      "payment_status",
+      "order_status",
+      "promised_days",
+      "order_value",
+      "is_test_order"
+    ],
+    "missing_columns": [],
+    "undocumented_columns": [
+      "customer_id",
+      "order_value"
+    ],
+    "trimmed_header_columns": []
+  }
+}

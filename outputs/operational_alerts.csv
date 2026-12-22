@@ -1,0 +1,3 @@
+alert_type,severity,order_id,courier,delivered_month,actual_transit_days,promised_days,order_value,message
+cross_month_late_delivery,HIGH,O1004,Blue Dart,2026-06,26,4,2000,Order O1004 (Blue Dart) took 26d vs 4d promised (+22d late); hits 2026-06 SLA.
+invalid_promised_days,MEDIUM,O1008,FastBee,2026-05,2,-2,500,Order O1008 quarantined for promised_days='-2' (add CHECK > 0).

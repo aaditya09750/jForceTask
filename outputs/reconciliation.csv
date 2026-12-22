@@ -1,0 +1,9 @@
+step,stage,label,rows_delta,rows_remaining,order_ids
+0,raw_input,Raw CSV records,10,10,
+1,excluded_exact_duplicate,Exact duplicate rows,-1,9,O1006
+2,excluded_superseded_snapshot,Older snapshots (superseded by updated_at),-1,8,O1002
+3,excluded_test_order,Test / internal orders,-1,7,O1007
+4,excluded_not_delivered,Cancelled / undelivered orders,-1,6,O1005
+5,excluded_outside_month,Delivered outside target month,-1,5,O1004
+6,quarantined_invalid_sla,Invalid promised_days (<= 0),-1,4,O1008
+7,eligible,Eligible delivered orders,0,4,"O1001, O1002, O1003, O1006"

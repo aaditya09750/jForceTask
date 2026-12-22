@@ -1,0 +1,4 @@
+courier,eligible_orders,on_time_orders,late_orders,on_time_rate,avg_transit_days,median_transit_days,avg_sla_margin_days,wilson_ci_low,wilson_ci_high,low_sample_warning
+ShipQuick,2,1,1,0.5,3.0,3.0,-0.5,0.0945,0.9055,True
+Blue Dart,1,1,0,1.0,3.0,3.0,0.0,0.2065,1.0,True
+FastBee,1,1,0,1.0,1.0,1.0,1.0,0.2065,1.0,True

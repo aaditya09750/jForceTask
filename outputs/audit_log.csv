@@ -1,0 +1,11 @@
+raw_row_id,order_id,courier,city,order_status,payment_status,delivered_at,updated_at,promised_days_raw,actual_transit_days,delivery_status,order_value,disposition,reason,superseded_by_row_id,dq_flags
+1,O1001,ShipQuick,Bengaluru,Delivered,Paid,2026-05-03,2026-05-03,2,2,On Time,1200,eligible,Eligible delivery in 2026-05.,NaN,ordered_prior_month_delivered_in_target
+2,O1002,ShipQuick,Mumbai,Delivered,Pending,2026-05-07,2026-05-07,3,NaN,,900,excluded_superseded_snapshot,Older snapshot replaced by raw row 3 (newer updated_at).,3,courier_case_normalized|payment_status_case_normalized|order_status_case_normalized|superseded_snapshot
+3,O1002,ShipQuick,Mumbai,Delivered,Paid,2026-05-07,2026-05-08,3,4,Late,900,eligible,Eligible delivery in 2026-05.,NaN,
+4,O1003,FastBee,Delhi,Delivered,Pending,2026-05-06,2026-05-06,2,1,On Time,650,eligible,Eligible delivery in 2026-05.,NaN,included_non_paid_delivered_order
+5,O1004,Blue Dart,Pune,Delivered,Paid,2026-06-01,2026-06-01,4,NaN,,2000,excluded_outside_month,"Delivered in 2026-06, outside 2026-05.",NaN,
+6,O1005,FastBee,Chennai,Cancelled,Paid,,2026-05-10,3,NaN,,700,excluded_not_delivered,"Not delivered (status='Cancelled', delivered_at='').",NaN,courier_case_normalized
+7,O1006,Blue Dart,Mumbai,Delivered,Paid,2026-05-14,2026-05-14,3,3,On Time,1500,eligible,Eligible delivery in 2026-05.,NaN,courier_alias_normalized
+8,O1006,Blue Dart,Mumbai,Delivered,Paid,2026-05-14,2026-05-14,3,NaN,,1500,excluded_exact_duplicate,Exact duplicate of raw row 7.,7,courier_alias_normalized|exact_duplicate_row
+9,O1007,ShipQuick,Bengaluru,Delivered,Paid,2026-05-15,2026-05-15,2,NaN,,1,excluded_test_order,Test/internal order (is_test_order=Yes).,NaN,city_alias_normalized|low_value_test_indicator
+10,O1008,FastBee,Pune,Delivered,Paid,2026-05-18,2026-05-18,-2,NaN,,500,quarantined_invalid_sla,Invalid promised_days='-2' (must be > 0).,NaN,negative_promised_days
